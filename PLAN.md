@@ -37,8 +37,9 @@ Di bagian bawah Page 1 terdapat **42 frame (`BN 1` – `BN 42`)**, tapi banyak f
 6. Dirty Coffee
 
 ### Navigasi & Identitas Visual
-- **Bottom Tab Bar (5 menu):** `Beranda`, `Jelajahi`, tombol `+` tengah (`Tambah`), `Favorit`, `Profil`.
-- **Palet Warna:** Warm Cream (`#FAF6F1`), Surface Putih/Latte (`#FFFFFF` / `#F3EAE1`), Primary Coffee Brown (`#6F4E37`), Dark Espresso (`#3B2618`), Danger Red (`#D9534F`).
+- **Bottom Tab Bar (5 menu, sesuai Figma BN 3–12):** `Beranda`, `Favorit`, tombol `+` tengah (`Tambah`), `Riwayat`, `Profil`. *(Route `app/(tabs)/explore.tsx` tetap aktif sebagai hidden tab dan dibuka dari search bar & tombol "Lihat semua" di Beranda.)*
+- **Tema Terang & Gelap:** Tersedia di `context/ThemeContext.tsx` (`useTheme()`) dengan palet exact Figma: Warm Cream (`#FCF8F2`), Dark Espresso (`#342119`), Primary Roast (`#834324`), Soft Cream (`#F2E7D9`), Danger (`#A3372D`).
+- **Aset Gambar Kopi Lokal:** Sudah diunduh dari Figma di `assets/images/coffee/` dan dipetakan lewat `constants/coffeeImages.ts` (`getRecipeImageSource(imageUri)`).
 
 ---
 
