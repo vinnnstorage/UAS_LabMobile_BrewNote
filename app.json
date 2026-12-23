@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "CatatanResepKopi",
-    "slug": "CatatanResepKopi",
+    "name": "BrewNote",
+    "slug": "brewnote-catatan-resep-kopi",
+    "scheme": "brewnote",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,8 +11,9 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.brewnote.catatanresepkopi",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#FAF6F1",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -20,6 +22,9 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-router"
+    ]
   }
 }
