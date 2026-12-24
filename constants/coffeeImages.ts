@@ -1,7 +1,7 @@
 import { ImageSourcePropType } from 'react-native';
 
 export const COFFEE_IMAGES = {
-  splash: require('../assets/images/coffee/splash.png'),
+  splash: require('../assets/images/coffee/splash.jpg'),
   'caramel-macchiato': require('../assets/images/coffee/caramel-macchiato.png'),
   'iced-latte': require('../assets/images/coffee/iced-latte.png'),
   'matcha-fusion': require('../assets/images/coffee/matcha-fusion.png'),
