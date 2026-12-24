@@ -3,7 +3,6 @@ import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   Image,
   Pressable,
   ScrollView,
@@ -23,6 +22,7 @@ import {
   toggleFavorite,
 } from '../../services/recipeStorage';
 import { Recipe } from '../../types/recipe';
+import { showAlert } from '../../utils/alert';
 
 function splitIngredient(raw: string): { name: string; amount?: string } {
   const separators = [' — ', ' - ', ' : '];
@@ -76,8 +76,16 @@ export default function DetailResepScreen() {
     if (!recipe) return;
     setShowDeleteModal(false);
     await deleteRecipe(recipe.id);
-    Alert.alert('Resep dihapus', `"${recipe.title}" berhasil dihapus.`);
+    showAlert('Resep dihapus', `"${recipe.title}" berhasil dihapus.`);
     router.replace('/(tabs)');
+  };
+
+  const handleBack = () => {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/(tabs)');
+    }
   };
 
   if (loading) {
@@ -121,7 +129,7 @@ export default function DetailResepScreen() {
           <SafeAreaView edges={['top']} style={styles.floatingBar}>
             <Pressable
               style={[styles.floatingBtn, { backgroundColor: '#FCF8F2' }]}
-              onPress={() => router.back()}
+              onPress={handleBack}
             >
               <Ionicons name="chevron-back" size={24} color="#342119" />
             </Pressable>

@@ -2,7 +2,6 @@ import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import React, { useEffect, useState } from 'react';
 import {
-  Alert,
   Image,
   KeyboardAvoidingView,
   Platform,
@@ -18,14 +17,16 @@ import { getRecipeImageSource } from '../constants/coffeeImages';
 import { RADIUS, SPACING } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import { BrewCategory, BREW_CATEGORIES, Difficulty, DIFFICULTIES, Recipe, RecipeInput } from '../types/recipe';
+import { showAlert } from '../utils/alert';
 
 type Props = {
   initialRecipe?: Recipe;
   submitLabel: string;
+  resetOnSubmit?: boolean;
   onSubmit: (input: RecipeInput) => Promise<void>;
 };
 
-export default function RecipeForm({ initialRecipe, submitLabel, onSubmit }: Props) {
+export default function RecipeForm({ initialRecipe, submitLabel, resetOnSubmit = false, onSubmit }: Props) {
   const { colors } = useTheme();
   const [imageUri, setImageUri] = useState(initialRecipe?.imageUri ?? '');
   const [title, setTitle] = useState(initialRecipe?.title ?? '');
@@ -56,7 +57,7 @@ export default function RecipeForm({ initialRecipe, submitLabel, onSubmit }: Pro
   const pickImage = async () => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) {
-      Alert.alert('Izin diperlukan', 'Izinkan akses galeri untuk memilih foto resep.');
+      showAlert('Izin diperlukan', 'Izinkan akses galeri untuk memilih foto resep.');
       return;
     }
     const result = await ImagePicker.launchImageLibraryAsync({
@@ -72,21 +73,21 @@ export default function RecipeForm({ initialRecipe, submitLabel, onSubmit }: Pro
     const ingredients = ingredientsText.split('\n').map((v) => v.trim()).filter(Boolean);
     const steps = stepsText.split('\n').map((v) => v.trim()).filter(Boolean);
     if (!title.trim()) {
-      Alert.alert('Nama resep wajib diisi', 'Masukkan nama resep terlebih dahulu.');
+      showAlert('Nama resep wajib diisi', 'Masukkan nama resep terlebih dahulu.');
       return;
     }
     if (ingredients.length === 0) {
-      Alert.alert('Bahan belum diisi', 'Tambahkan minimal satu bahan.');
+      showAlert('Bahan belum diisi', 'Tambahkan minimal satu bahan.');
       return;
     }
     if (steps.length === 0) {
-      Alert.alert('Langkah belum diisi', 'Tambahkan minimal satu langkah pembuatan.');
+      showAlert('Langkah belum diisi', 'Tambahkan minimal satu langkah pembuatan.');
       return;
     }
     const minutes = Number(prepTime);
     const portions = Number(servings);
     if (!Number.isFinite(minutes) || minutes < 1 || !Number.isFinite(portions) || portions < 1) {
-      Alert.alert('Data tidak valid', 'Waktu dan porsi harus berupa angka minimal 1.');
+      showAlert('Data tidak valid', 'Waktu dan porsi harus berupa angka minimal 1.');
       return;
     }
 
@@ -105,9 +106,21 @@ export default function RecipeForm({ initialRecipe, submitLabel, onSubmit }: Pro
         imageUri: imageUri || undefined,
         isFavorite: initialRecipe?.isFavorite ?? false,
       });
+      if (resetOnSubmit) {
+        setImageUri('');
+        setTitle('');
+        setCategory(BREW_CATEGORIES[0]);
+        setPrepTime('5');
+        setServings('1');
+        setDifficulty('Mudah');
+        setDescription('');
+        setIngredientsText('');
+        setStepsText('');
+        setNotes('');
+      }
     } catch (error) {
       console.error('Failed to save recipe:', error);
-      Alert.alert('Gagal menyimpan', 'Terjadi kendala saat menyimpan resep. Coba lagi.');
+      showAlert('Gagal menyimpan', 'Terjadi kendala saat menyimpan resep. Coba lagi.');
     } finally {
       setSaving(false);
     }

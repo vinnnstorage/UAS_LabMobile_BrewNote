@@ -171,7 +171,10 @@ export default function FavoritScreen() {
                   <Pressable
                     style={styles.favBadge}
                     hitSlop={8}
-                    onPress={() => handleToggleFavorite(item.id)}
+                    onPress={(e) => {
+                      e.stopPropagation();
+                      handleToggleFavorite(item.id);
+                    }}
                   >
                     <Ionicons
                       name={item.isFavorite ? 'heart' : 'heart-outline'}

@@ -1,12 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RADIUS, SPACING } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import { addNote, deleteNote, getNotes } from '../services/noteStorage';
 import { PersonalNote } from '../types/recipe';
+import { showAlert, showConfirm } from '../utils/alert';
 
 export default function CatatanPribadiScreen() {
   const { colors } = useTheme();
@@ -20,7 +21,7 @@ export default function CatatanPribadiScreen() {
 
   const save = async () => {
     if (!title.trim() || !content.trim()) {
-      Alert.alert('Catatan belum lengkap', 'Isi judul dan konten catatan terlebih dahulu.');
+      showAlert('Catatan belum lengkap', 'Isi judul dan konten catatan terlebih dahulu.');
       return;
     }
     await addNote({ title, content });
@@ -30,10 +31,16 @@ export default function CatatanPribadiScreen() {
     await load();
   };
 
-  const remove = (note: PersonalNote) => Alert.alert('Hapus catatan?', `Catatan "${note.title}" akan dihapus.`, [
-    { text: 'Batal', style: 'cancel' },
-    { text: 'Hapus', style: 'destructive', onPress: async () => { await deleteNote(note.id); await load(); } },
-  ]);
+  const remove = (note: PersonalNote) =>
+    showConfirm(
+      'Hapus catatan?',
+      `Catatan "${note.title}" akan dihapus.`,
+      async () => {
+        await deleteNote(note.id);
+        await load();
+      },
+      'Hapus'
+    );
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>

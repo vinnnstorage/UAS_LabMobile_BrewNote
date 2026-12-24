@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RADIUS, SPACING } from '../../constants/theme';
 import { useTheme } from '../../context/ThemeContext';
+import { showConfirm } from '../../utils/alert';
 
 interface MenuItem {
   title: string;
@@ -37,14 +38,12 @@ export default function ProfilScreen() {
   const { colors } = useTheme();
 
   const handleLogout = () => {
-    Alert.alert('Keluar dari BrewNote', 'Kembali ke halaman pembuka?', [
-      { text: 'Batal', style: 'cancel' },
-      {
-        text: 'Keluar',
-        style: 'destructive',
-        onPress: () => router.replace('/welcome'),
-      },
-    ]);
+    showConfirm(
+      'Keluar dari BrewNote',
+      'Kembali ke halaman pembuka?',
+      () => router.replace('/welcome'),
+      'Keluar'
+    );
   };
 
   return (

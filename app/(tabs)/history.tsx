@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getRecipeImageSource } from '../../constants/coffeeImages';
 import { RADIUS, SPACING } from '../../constants/theme';
@@ -9,6 +9,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { clearHistory, getHistory, HistoryEntry } from '../../services/historyStorage';
 import { getRecipes } from '../../services/recipeStorage';
 import { Recipe } from '../../types/recipe';
+import { showConfirm } from '../../utils/alert';
 
 type HistoryItem = HistoryEntry & { recipe: Recipe };
 
@@ -27,10 +28,16 @@ export default function RiwayatScreen() {
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
-  const confirmClear = () => Alert.alert('Bersihkan riwayat?', 'Semua daftar resep yang pernah dibuka akan dihapus.', [
-    { text: 'Batal', style: 'cancel' },
-    { text: 'Bersihkan', style: 'destructive', onPress: async () => { await clearHistory(); setItems([]); } },
-  ]);
+  const confirmClear = () =>
+    showConfirm(
+      'Bersihkan riwayat?',
+      'Semua daftar resep yang pernah dibuka akan dihapus.',
+      async () => {
+        await clearHistory();
+        setItems([]);
+      },
+      'Bersihkan'
+    );
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>

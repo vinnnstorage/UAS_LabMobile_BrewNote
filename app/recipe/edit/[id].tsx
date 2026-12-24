@@ -3,7 +3,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   Pressable,
   StyleSheet,
   Text,
@@ -15,6 +14,7 @@ import { RADIUS, SPACING } from '../../../constants/theme';
 import { useTheme } from '../../../context/ThemeContext';
 import { getRecipeById, updateRecipe } from '../../../services/recipeStorage';
 import { Recipe, RecipeInput } from '../../../types/recipe';
+import { showAlert } from '../../../utils/alert';
 
 export default function EditResepScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -43,11 +43,21 @@ export default function EditResepScreen() {
     };
   }, [id]);
 
+  const handleBack = () => {
+    if (router.canGoBack()) {
+      router.back();
+    } else if (id) {
+      router.replace(`/recipe/${id}`);
+    } else {
+      router.replace('/(tabs)');
+    }
+  };
+
   const handleSubmit = async (input: RecipeInput) => {
     if (!recipe) return;
     await updateRecipe(recipe.id, input);
-    Alert.alert('Resep diperbarui', `"${input.title}" berhasil diperbarui.`);
-    router.back();
+    showAlert('Resep diperbarui', `"${input.title}" berhasil diperbarui.`);
+    handleBack();
   };
 
   if (loading) {
@@ -80,7 +90,7 @@ export default function EditResepScreen() {
       <SafeAreaView edges={['top']} style={styles.topBar}>
         <Pressable
           style={[styles.backSquare, { backgroundColor: colors.surfaceMuted }]}
-          onPress={() => router.back()}
+          onPress={handleBack}
         >
           <Ionicons name="chevron-back" size={23} color={colors.primary} />
         </Pressable>

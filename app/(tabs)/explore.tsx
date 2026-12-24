@@ -36,7 +36,7 @@ export default function JelajahiScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
-          <Pressable onPress={() => router.back()} style={[styles.back, { backgroundColor: colors.surfaceMuted }]}>
+          <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)'))} style={[styles.back, { backgroundColor: colors.surfaceMuted }]}>
             <Ionicons name="chevron-back" size={23} color={colors.primary} />
           </Pressable>
           <Text style={[styles.title, { color: colors.text }]}>Jelajahi</Text>
@@ -80,7 +80,7 @@ export default function JelajahiScreen() {
               <Pressable key={item.id} onPress={() => router.push(`/recipe/${item.id}`)} style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
                 <View>
                   <Image source={getRecipeImageSource(item.imageUri)} style={styles.image} />
-                  <Pressable onPress={() => handleFavorite(item.id)} hitSlop={8} style={styles.favorite}>
+                  <Pressable onPress={(e) => { e.stopPropagation(); handleFavorite(item.id); }} hitSlop={8} style={styles.favorite}>
                     <Ionicons name={item.isFavorite ? 'heart' : 'heart-outline'} size={18} color={item.isFavorite ? colors.favorite : '#342119'} />
                   </Pressable>
                 </View>
