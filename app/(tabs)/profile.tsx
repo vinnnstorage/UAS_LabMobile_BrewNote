@@ -24,8 +24,8 @@ interface UserProfile {
 }
 
 const DEFAULT_PROFILE: UserProfile = {
-  name: 'Rienda Syifa',
-  email: 'rienda@brewnote.id',
+  name: 'BrewUser',
+  email: 'user@brewnote.id',
 };
 
 interface MenuItem {
