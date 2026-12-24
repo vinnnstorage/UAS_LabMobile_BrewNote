@@ -1,12 +1,15 @@
-import { ScreenPlaceholder } from '../../components/ScreenPlaceholder';
+import { router } from 'expo-router';
+import { Alert } from 'react-native';
+import RecipeForm from '../../components/RecipeForm';
+import { addRecipe } from '../../services/recipeStorage';
+import { RecipeInput } from '../../types/recipe';
 
 export default function TambahResepScreen() {
-  return (
-    <ScreenPlaceholder
-      title="06_Tambah Resep"
-      subtitle="Form tambah resep kopi baru: foto, nama, kategori, waktu, kesulitan, bahan-bahan, dan langkah-langkah."
-      owner="Orang 2 (Data & CRUD)"
-      filePath="app/(tabs)/add.tsx"
-    />
-  );
+  const handleSubmit = async (input: RecipeInput) => {
+    const recipe = await addRecipe(input);
+    Alert.alert('Resep tersimpan', 'Resep baru berhasil ditambahkan.');
+    router.replace(`/recipe/${recipe.id}`);
+  };
+
+  return <RecipeForm submitLabel="Simpan Resep" onSubmit={handleSubmit} />;
 }
