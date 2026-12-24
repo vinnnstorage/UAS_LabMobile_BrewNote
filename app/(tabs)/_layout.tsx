@@ -1,50 +1,59 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
-import { COLORS } from '../../constants/theme';
+import { useTheme } from '../../context/ThemeContext';
 
 export default function TabLayout() {
+  const { colors } = useTheme();
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: COLORS.primary,
-        tabBarInactiveTintColor: COLORS.textMuted,
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.textSecondary,
         tabBarStyle: {
-          backgroundColor: COLORS.surface,
-          borderTopColor: COLORS.border,
-          height: 64,
-          paddingBottom: 8,
-          paddingTop: 6,
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+          borderTopWidth: 1,
+          height: 76,
+          paddingBottom: 10,
+          paddingTop: 8,
         },
         tabBarLabelStyle: {
           fontSize: 11,
           fontWeight: '600',
+          marginTop: 2,
         },
+        tabBarItemStyle: {
+          borderRadius: 14,
+          marginHorizontal: 4,
+        },
+        tabBarActiveBackgroundColor: colors.surfaceMuted,
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
           title: 'Beranda',
-          tabBarIcon: ({ focused, size }) => (
+          tabBarIcon: ({ focused }) => (
             <Ionicons
               name={focused ? 'home' : 'home-outline'}
-              size={size}
-              color={focused ? COLORS.primary : COLORS.textMuted}
+              size={22}
+              color={focused ? colors.primary : colors.textSecondary}
             />
           ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="favorites"
         options={{
-          title: 'Jelajahi',
-          tabBarIcon: ({ focused, size }) => (
+          title: 'Favorit',
+          tabBarIcon: ({ focused }) => (
             <Ionicons
-              name={focused ? 'compass' : 'compass-outline'}
-              size={size}
-              color={focused ? COLORS.primary : COLORS.textMuted}
+              name={focused ? 'heart' : 'heart-outline'}
+              size={22}
+              color={focused ? colors.primary : colors.textSecondary}
             />
           ),
         }}
@@ -54,22 +63,23 @@ export default function TabLayout() {
         options={{
           title: 'Tambah',
           tabBarLabel: () => null,
+          tabBarActiveBackgroundColor: 'transparent',
           tabBarIcon: () => (
-            <View style={styles.addButton}>
-              <Ionicons name="add" size={28} color={COLORS.textOnPrimary} />
+            <View style={[styles.addButton, { backgroundColor: colors.primary }]}>
+              <Ionicons name="add" size={28} color={colors.textOnPrimary} />
             </View>
           ),
         }}
       />
       <Tabs.Screen
-        name="favorites"
+        name="history"
         options={{
-          title: 'Favorit',
-          tabBarIcon: ({ focused, size }) => (
+          title: 'Riwayat',
+          tabBarIcon: ({ focused }) => (
             <Ionicons
-              name={focused ? 'heart' : 'heart-outline'}
-              size={size}
-              color={focused ? COLORS.primary : COLORS.textMuted}
+              name={focused ? 'time' : 'time-outline'}
+              size={22}
+              color={focused ? colors.primary : colors.textSecondary}
             />
           ),
         }}
@@ -78,13 +88,20 @@ export default function TabLayout() {
         name="profile"
         options={{
           title: 'Profil',
-          tabBarIcon: ({ focused, size }) => (
+          tabBarIcon: ({ focused }) => (
             <Ionicons
               name={focused ? 'person' : 'person-outline'}
-              size={size}
-              color={focused ? COLORS.primary : COLORS.textMuted}
+              size={22}
+              color={focused ? colors.primary : colors.textSecondary}
             />
           ),
+        }}
+      />
+      {/* Hidden tab route so Orang 2's app/(tabs)/explore.tsx remains accessible via router.push('/(tabs)/explore') */}
+      <Tabs.Screen
+        name="explore"
+        options={{
+          href: null,
         }}
       />
     </Tabs>
@@ -93,17 +110,15 @@ export default function TabLayout() {
 
 const styles = StyleSheet.create({
   addButton: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: COLORS.primary,
+    width: 50,
+    height: 46,
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 12,
-    elevation: 4,
-    shadowColor: COLORS.primaryDark,
+    elevation: 3,
+    shadowColor: '#342119',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
+    shadowOpacity: 0.22,
     shadowRadius: 4,
   },
 });
