@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DUMMY_RECIPES } from '../data/dummyRecipes';
 import { Recipe, RecipeInput } from '../types/recipe';
 
-const RECIPES_STORAGE_KEY = '@brewnote_recipes_v1';
+const RECIPES_STORAGE_KEY = '@brewnote_recipes_v2';
 
 /**
  * Ambil semua resep dari AsyncStorage.
